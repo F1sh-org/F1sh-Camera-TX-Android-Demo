@@ -1,0 +1,102 @@
+syntax = "proto3";
+
+package f1sh_camera;
+
+option java_multiple_files = true;
+option java_package = "com.steamforvietnam.f1shcameratxandroiddemo.grpc";
+option java_outer_classname = "F1shCameraProto";
+
+// F1sh Camera Service - Android TX Implementation
+service F1shCameraService {
+  rpc Health(HealthRequest) returns (HealthResponse);
+  rpc GetStats(GetStatsRequest) returns (GetStatsResponse);
+  rpc GetConfig(GetConfigRequest) returns (GetConfigResponse);
+  rpc UpdateConfig(UpdateConfigRequest) returns (UpdateConfigResponse);
+  rpc SwapResolution(SwapResolutionRequest) returns (SwapResolutionResponse);
+  rpc UpdateHost(UpdateHostRequest) returns (UpdateHostResponse);
+  rpc GetAvailableDevices(GetAvailableDevicesRequest) returns (GetAvailableDevicesResponse);
+}
+
+// Health Check
+message HealthRequest {}
+
+message HealthResponse {
+  string status = 1;
+}
+
+// Statistics
+message GetStatsRequest {}
+
+message StreamStats {
+  uint64 total_bytes = 1;
+  uint64 frame_count = 2;
+  double current_bitrate = 3;
+}
+
+message GetStatsResponse {
+  StreamStats stats = 1;
+}
+
+// Configuration
+message GetConfigRequest {}
+
+message CameraConfig {
+  string host = 1;
+  int32 port = 2;
+  string camera_id = 3;
+  int32 width = 4;
+  int32 height = 5;
+  int32 framerate = 6;
+}
+
+message GetConfigResponse {
+  CameraConfig config = 1;
+}
+
+// Update Configuration
+message UpdateConfigRequest {
+  optional string host = 1;
+  optional int32 port = 2;
+  optional string camera_id = 3;
+  optional int32 width = 4;
+  optional int32 height = 5;
+  optional int32 framerate = 6;
+}
+
+message UpdateConfigResponse {
+  bool success = 1;
+  CameraConfig config = 2;
+  string message = 3;
+}
+
+// Swap Resolution
+message SwapResolutionRequest {}
+
+message SwapResolutionResponse {
+  bool success = 1;
+  CameraConfig config = 2;
+  string message = 3;
+}
+
+// Update Host
+message UpdateHostRequest {
+  string host = 1;
+}
+
+message UpdateHostResponse {
+  bool success = 1;
+  string message = 2;
+}
+
+// Available Devices
+message GetAvailableDevicesRequest {}
+
+message CameraDevice {
+  string name = 1;
+  string id = 2;
+}
+
+message GetAvailableDevicesResponse {
+  repeated CameraDevice cameras = 1;
+  repeated string resolutions = 2;
+}

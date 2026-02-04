@@ -1,0 +1,30 @@
+*.iml
+.gradle
+/local.properties
+/.idea/caches
+/.idea/libraries
+/.idea/modules.xml
+/.idea/workspace.xml
+/.idea/navEditor.xml
+/.idea/assetWizardSettings.xml
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+
+# GStreamer SDK (download separately from gstreamer.freedesktop.org)
+/gstreamer/
+
+# Generated native libraries and build artifacts
+/app/src/main/jniLibs/
+/app/obj/
+/app/build-output/
+/app/gst-android-build/
+/app/libs/
+
+# Large GStreamer files
+libgstreamer_android.so
+gstreamer_android.c
+gstreamer_android.o
